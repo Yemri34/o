@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121415">
+<meta name="description" content="Drive the neon streets of Metro Vice in Metro Vice IV, an open-world arcade game with story missions, free roam and synthwave radio.">
+<title>Metro Vice IV — Night Shift</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="preload" href="assets/barlow-condensed-italic-900.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/cover.webp" as="image">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hud.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="logo" viewBox="0 0 52 36"><path fill="currentColor" d="M0 29 13 6h8L8 29zm13 0L26 6h8L21 29zm14 0L40 6h12L39 29z"/></symbol>
+<symbol id="sound-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="sound-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+<symbol id="play-icon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8a.8.8 0 0 1 1.2-.7l14 8.2a.82.82 0 0 1 0 1.4l-14 8.2a.8.8 0 0 1-1.2-.7z"/></symbol>
+<symbol id="pad-icon" viewBox="0 0 24 24"><path d="M7 6h10c3 0 4 3 5 9 .8 4-2 5-4 3l-3-3H9l-3 3c-2 2-5 1-4-3 1-6 2-9 5-9Z"/><path d="M5.5 10.5h5M8 8v5m7-3h.01m3 2h.01"/></symbol>
+<symbol id="map-icon" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v16l-7 3-6-3-7 3zM9 2v16m6-13v16"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="headphones" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 13h4v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm16 0h-4v7h3a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M5 5.2 16 12 5 18.8z" fill="currentColor" stroke="none"/><path d="M19 5v14"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="kbd" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zM7 3v6h9V3M7 21v-8h10v8"/></symbol>
+<symbol id="return" viewBox="0 0 24 24"><path d="M20 5v9H5m5-5-5 5 5 5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 12-12"/></symbol>
+</defs>
+</svg>
+<img hidden id="atlas-terrain" src="assets/archipelago.webp" alt="">
+<div id="launcher">
+  <header class="topbar"><div class="layout header-content">
+    <div class="brand"><svg viewBox="0 0 52 36" class="brand-mark"><use href="#logo"/></svg><span>METRO ARCADE</span></div>
+    <span class="edition">MAIN MENU</span>
+    <div class="system-actions">
+      <button class="map-button" id="open-map" aria-label="Open city map (M)"><svg class="ico"><use href="#map-icon"/></svg><span>CITY MAP</span></button>
+      <button class="sound-button" id="toggle-sound" title="Toggle game audio" aria-pressed="true"><svg class="ico"><use href="#sound-on"/></svg><span>SOUND ON</span></button>
+      <button class="fullscreen-btn" id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen"><svg class="ico"><use href="#expand"/></svg></button>
+    </div>
+  </div></header>
+  <main class="layout main-layout">
+    <section class="hero" aria-labelledby="game-title">
+      <div class="cover-art"></div><div class="hero-shade"></div>
+      <div class="corner corner-tl"></div><div class="corner corner-br"></div>
+      <div class="hero-location"><svg class="ico"><use href="#pin"/></svg> METRO VICE <span>/</span> 1986</div>
+      <div class="hero-copy">
+        <div class="genre"><span class="slants" aria-hidden="true"><i></i><i></i><i></i></span> OPEN-WORLD ARCADE</div>
+        <h1 id="game-title" aria-label="Metro Vice IV"><span>METRO</span><span>VICE <b>IV</b></span></h1>
+        <div class="mission-line"><span class="mission-tag" id="chapter-tag">MISSION 01</span><span class="mission-name" id="story-name">Night Shift</span></div>
+        <p id="story-description">A delivery gone wrong. One night to make it out.</p>
+        <div class="hero-actions">
+          <button class="primary" id="play-story"><svg class="ico"><use href="#play-icon"/></svg><span>PLAY STORY</span></button>
+          <button class="secondary" id="open-controls"><svg class="ico"><use href="#pad-icon"/></svg>CONTROLS</button>
+        </div>
+      </div>
+      <div class="radio">
+        <button class="radio-toggle" id="radio-toggle" title="Play radio" aria-label="Play radio"><span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="ico radio-hover"><use href="#play-icon"/></svg></button>
+        <div class="radio-text"><span class="radio-station">VICE FM <b>·</b> <span id="radio-frequency">98.6 FM</span></span><span id="radio-track">Midnight Run</span></div>
+        <button class="next-track" id="next-track" title="Next radio track" aria-label="Next radio track"><svg class="ico"><use href="#next"/></svg></button>
+      </div>
+    </section>
+    <section class="quick" aria-labelledby="quick-title">
+      <div class="section-head"><span class="small-slashes" aria-hidden="true">//</span><h2 id="quick-title">QUICK ACCESS</h2><i></i></div>
+      <div class="quick-grid">
+        <button class="quick-card" id="free-roam"><img src="assets/roam.webp" alt=""><span class="card-text"><strong>Free Roam</strong><small>Explore Metro Vice</small></span><span class="card-corner" aria-hidden="true"></span></button>
+        <button class="quick-card" id="garage"><img src="assets/garage.webp" alt=""><span class="card-text"><strong>Garage</strong><small>Customize your ride</small></span><span class="card-corner" aria-hidden="true"></span></button>
+        <button class="quick-card" id="armory"><img src="assets/armory.webp" alt=""><span class="card-text"><strong>Armory</strong><small>Manage your loadout</small></span><span class="card-corner" aria-hidden="true"></span></button>
+      </div>
+    </section>
+  </main>
+  <footer class="layout launcher-footer"><span><i class="status-light"></i><span id="save-status">LOCAL SAVE READY</span></span><span><svg class="ico"><use href="#kbd"/></svg> KEYBOARD &amp; TOUCH</span></footer>
+</div>
+<div id="game-screen" hidden><canvas id="city" aria-label="Metro Vice driving game" tabindex="-1"></canvas><div id="game-hud"></div></div>
+<dialog id="menu-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><div class="dialog-top"><span class="dialog-tag"><i></i> METRO ARCADE</span><button id="close-dialog" aria-label="Close menu" title="Close"><svg class="ico"><use href="#close"/></svg></button></div><div id="dialog-content"></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script defer src="radio.js"></script><script defer src="world.js"></script><script defer src="atlas.js"></script><script defer src="renderer.js"></script><script defer src="game.js"></script><script defer src="hud.js"></script><script defer src="app.js"></script>
+</body>
+</html>
